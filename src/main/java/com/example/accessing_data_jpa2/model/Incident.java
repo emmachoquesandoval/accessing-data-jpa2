@@ -43,6 +43,22 @@ public class Incident {
     public String getTitol() {
         return titol;
     }
+
+    public String getDescripcio() {
+        return descripcio;
+    }
+
+    public LocalDateTime getDataObertura() {
+        return dataObertura;
+    }
+
+    public String getEstat() {
+        return estat;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
 }
 /*incident resoruce
 get incidents
