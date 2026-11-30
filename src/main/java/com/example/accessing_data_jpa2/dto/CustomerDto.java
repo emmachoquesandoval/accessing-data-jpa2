@@ -8,7 +8,7 @@ public record CustomerDto(
         String firstName,
         String lastName,
         String email,
-        List<Incident> incidents
+        List<IncidentDTO> incidents
 )
 {
 

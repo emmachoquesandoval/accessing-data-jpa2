@@ -1,6 +1,7 @@
 package com.example.accessing_data_jpa2.service;
 
 import com.example.accessing_data_jpa2.dto.CustomerDto;
+import com.example.accessing_data_jpa2.mapper.CustomerMapper;
 import com.example.accessing_data_jpa2.model.Customer;
 import com.example.accessing_data_jpa2.repository.CustomerRepository;
 import org.slf4j.Logger;
@@ -19,32 +20,40 @@ public class CustomerService {
     @Autowired
     private CustomerRepository customerRepository;
 
+    @Autowired
+    private CustomerMapper customerMapper;
+
     public List<CustomerDto> getAllCustomers() {
         List<Customer> lc = customerRepository.findAll();
-        List<CustomerDto> lcdto =  lc.stream()
-                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents()))
-                .toList();
-        return lcdto;
+        return customerMapper.toDto(lc);
+//        List<CustomerDto> lcdto =  lc.stream()
+//                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents()))
+//                .toList();
+//        return lcdto;
     }
 
     public CustomerDto getCustomerById(long id) {
         Customer c = customerRepository.findById(id);
-        CustomerDto cdto = new CustomerDto(c.getFirstName(), c.getLastName(),c.getEmail(), c.getIncidents());
-        return cdto;
+//
+        return customerMapper.toDto(c);
     }
 
     public List<CustomerDto> getCustomersByLastName(String lastName) {
         List<Customer> lc = customerRepository.findByLastName(lastName);
-        List<CustomerDto> lcdto =  lc.stream()
-                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(),c.getEmail(), c.getIncidents()))
-                .toList();
-        return lcdto;
+//        List<CustomerDto> lcdto =  lc.stream()
+//                .map(c -> new CustomerDto(c.getFirstName(), c.getLastName(),c.getEmail(), c.getIncidents()))
+//                .toList();
+//        return lcdto;
+        return customerMapper.toDto(lc);
     }
 
     public CustomerDto addCustomer(CustomerDto customerDto) {
-        Customer c = new Customer(customerDto.firstName(), customerDto.lastName(), customerDto.email());
-        Customer customer = customerRepository.save(c);
-        return new CustomerDto(customer.getFirstName(), customer.getLastName(), customer.getEmail(), customer.getIncidents());
+        //Customer c = new Customer(customerDto.firstName(), customerDto.lastName(), customerDto.email());
+        Customer customer = customerMapper.toEntity(customerDto);
+        customer = customerRepository.save(customer);
+
+//        return new CustomerDto(customer.getFirstName(), customer.getLastName(), customer.getEmail(), customer.getIncidents());
+        return customerMapper.toDto(customer);
     }
 
     public CustomerDto updateCustomer(Long id, CustomerDto customerDto) {
@@ -57,7 +66,8 @@ public class CustomerService {
         c.setLastName(customerDto.lastName());
         c.setEmail(customerDto.email());
         customerRepository.save(c);
-        return new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents());
+        //return new CustomerDto(c.getFirstName(), c.getLastName(), c.getEmail(), c.getIncidents());
+        return customerMapper.toDto(c);
     }
 
     public void deleteCustomer(Long id) {
